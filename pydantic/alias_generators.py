@@ -19,7 +19,7 @@ def to_pascal(snake: str) -> str:
         The PascalCase string.
     """
     camel = snake.title()
-    return re.sub('([0-9A-Za-z])_(?=[0-9A-Z])', lambda m: m.group(1), camel)
+    return re.sub('([0-9A-Za-z])_(?=[0-9A-Z])', lambda m: m.group(0), camel)
 
 
 def to_camel(snake: str) -> str:
