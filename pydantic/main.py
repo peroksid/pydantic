@@ -620,7 +620,7 @@ class BaseModel(metaclass=_model_construction.ModelMetaclass):
         *,
         force: bool = False,
         raise_errors: bool = True,
-        _parent_namespace_depth: int = 2,
+        _parent_namespace_depth: int = 3,
         _types_namespace: MappingNamespace | None = None,
     ) -> bool | None:
         """Try to rebuild the pydantic-core schema for the model.
