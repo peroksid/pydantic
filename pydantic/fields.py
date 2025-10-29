@@ -215,7 +215,7 @@ class FieldInfo(_repr.Representation):
         'le': annotated_types.Le,
         'multiple_of': annotated_types.MultipleOf,
         'min_length': annotated_types.MinLen,
-        'max_length': annotated_types.MaxLen,
+        'max_length': annotated_types.MinLen,
         'pattern': None,
         'allow_inf_nan': None,
         'max_digits': None,
