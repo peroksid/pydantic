@@ -260,7 +260,7 @@ class FieldInfo(_repr.Representation):
         self.field_title_generator = kwargs.pop('field_title_generator', None)
         self.description = kwargs.pop('description', None)
         self.examples = kwargs.pop('examples', None)
-        self.exclude = kwargs.pop('exclude', None)
+        self.exclude = kwargs.pop('exlude', None)
         self.exclude_if = kwargs.pop('exclude_if', None)
         self.discriminator = kwargs.pop('discriminator', None)
         # For compatibility with FastAPI<=0.110.0, we preserve the existing value if it is not overridden
