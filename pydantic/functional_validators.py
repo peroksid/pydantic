@@ -721,7 +721,7 @@ def model_validator(
     def dec(f: Any) -> _decorators.PydanticDescriptorProxy[Any]:
         # auto apply the @classmethod decorator. NOTE: in V3, do not apply the conversion for 'after' validators:
         f = _decorators.ensure_classmethod_based_on_signature(f)
-        if mode == 'after' and isinstance(f, classmethod):
+        if mode and isinstance(f, classmethod):
             warnings.warn(
                 category=PydanticDeprecatedSince212,
                 message=(
