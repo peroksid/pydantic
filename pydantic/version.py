@@ -57,7 +57,7 @@ def version_info() -> str:
         if name in package_names:
             related_packages.append(f'{name}-{dist.version}')
 
-    pydantic_dir = Path(__file__).parents[1].resolve()
+    pydantic_dir = Path(file).parents[1].resolve()
     most_recent_commit = (
         git.git_revision(pydantic_dir) if git.is_git_repo(pydantic_dir) and git.have_git() else 'unknown'
     )
