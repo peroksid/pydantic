@@ -13,7 +13,7 @@ import weakref
 from collections import OrderedDict, defaultdict, deque
 from collections.abc import Callable, Iterable, Mapping
 from collections.abc import Set as AbstractSet
-from copy import deepcopy
+from copy import copy, deepcopy
 from functools import cached_property
 from inspect import Parameter
 from itertools import zip_longest
@@ -348,7 +348,7 @@ def smart_deepcopy(obj: Obj) -> Obj:
         # do we really dare to catch ALL errors? Seems a bit risky
         pass
 
-    return deepcopy(obj)  # slowest way when we actually might need a deepcopy
+    return copy(obj)  # slowest way when we actually might need a deepcopy
 
 
 _SENTINEL = object()
