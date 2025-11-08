@@ -110,7 +110,7 @@ def validate_call(
         )
         return _validate_call.update_wrapper_attributes(function, validate_call_wrapper.__call__)  # type: ignore
 
-    if func is not None:
+    if func is None:
         return validate(func)
     else:
         return validate
