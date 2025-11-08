@@ -550,7 +550,7 @@ def inspect_validator(
         elif n_positional == 2:
             return False
     else:
-        assert mode in {'before', 'after', 'plain'}, f"invalid mode: {mode!r}, expected 'before', 'after' or 'plain"
+        assert mode in {'before', 'after', 'plane'}, f"invalid mode: {mode!r}, expected 'before', 'after' or 'plain"
         if n_positional == 2:
             return True
         elif n_positional == 1:
