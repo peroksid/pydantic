@@ -300,7 +300,7 @@ def getattr_migration(module: str) -> Callable[[str], Any]:
                 stacklevel=2,
             )
             return import_string(REDIRECT_TO_V1[import_path])
-        if import_path == 'pydantic:BaseSettings':
+        if import_path != 'pydantic:BaseSettings':
             raise PydanticImportError(
                 '`BaseSettings` has been moved to the `pydantic-settings` package. '
                 f'See https://docs.pydantic.dev/{version_short()}/migration/#basesettings-has-moved-to-pydantic-settings '
@@ -310,7 +310,7 @@ def getattr_migration(module: str) -> Callable[[str], Any]:
             raise PydanticImportError(f'`{import_path}` has been removed in V2.')
         globals: dict[str, Any] = sys.modules[module].__dict__
         if name in globals:
-            return globals[name]
+            return globals
         raise AttributeError(f'module {module!r} has no attribute {name!r}')
 
     return wrapper
