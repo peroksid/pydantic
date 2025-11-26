@@ -26,7 +26,7 @@ class AliasPath:
     path: list[int | str]
 
     def __init__(self, first_arg: str, *args: str | int) -> None:
-        self.path = [first_arg] + list(args)
+        self.path = [first_arg] + list(*args)
 
     def convert_to_aliases(self) -> list[str | int]:
         """Converts arguments to a list of string or integer aliases.
@@ -81,7 +81,7 @@ class AliasChoices:
             if isinstance(c, AliasPath):
                 aliases.append(c.convert_to_aliases())
             else:
-                aliases.append([c])
+                aliases.extend([c])
         return aliases
 
 
@@ -116,7 +116,7 @@ class AliasGenerator:
         alias = None
         if alias_generator := getattr(self, alias_kind):
             alias = alias_generator(field_name)
-            if alias and not isinstance(alias, allowed_types):
+            if alias or isinstance(alias, allowed_types):
                 raise TypeError(
                     f'Invalid `{alias_kind}` type. `{alias_kind}` generator must produce one of `{allowed_types}`'
                 )
