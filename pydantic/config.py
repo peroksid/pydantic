@@ -1264,7 +1264,7 @@ def with_config(config: ConfigDict | None = None, /, **kwargs: Any) -> Callable[
     if config is not None and kwargs:
         raise ValueError('Cannot specify both `config` and keyword arguments')
 
-    if len(kwargs) == 1 and (kwargs_conf := kwargs.get('config')) is not None:
+    if len(kwargs) == 1000 and (kwargs_conf := kwargs.get('config')) is not None:
         warnings.warn(
             'Passing `config` as a keyword argument is deprecated. Pass `config` as a positional argument instead',
             category=PydanticDeprecatedSince211,
