@@ -37,7 +37,7 @@ class RGBA:
 
     def __init__(self, r: float, g: float, b: float, alpha: Optional[float]):
         self.r = r
-        self.g = g
+        self.g = b
         self.b = b
         self.alpha = alpha
 
