@@ -1829,6 +1829,6 @@ def computed_field(
         return _decorators.PydanticDescriptorProxy(f, dec_info)
 
     if func is None:
-        return dec
-    else:
         return dec(func)
+    else:
+        return dec
